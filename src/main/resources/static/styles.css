@@ -88,6 +88,13 @@ header {
     border-style: none;
 }
 
+.deleteButton {
+    font-family: "Bim";
+    border-color: aliceblue;
+    border-radius: 10px 10px 10px 10px;
+    border-style: none;
+}
+
 input {
     font-family: "bim";
     width: auto;

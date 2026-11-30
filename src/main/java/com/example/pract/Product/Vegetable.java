@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 public class Vegetable {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column (nullable = false)
     private String productName;

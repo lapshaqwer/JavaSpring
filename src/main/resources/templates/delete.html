@@ -11,7 +11,7 @@
 <body>
     <header>
         <h1 class="headerText">Учет продуктов</h1>
-        <a href="">Удалить продукты</a>
+        <a th:href="@{/main}">Добавить продукты</a>
     </header>
 
     <div class="mainGroup">
@@ -34,7 +34,7 @@
         </div>
 
         <div class="submitContainer">
-            <form class="submitForm" method="post" action="/main/delete">
+            <form class="submitForm" method="post" th:action="@{/delete/deleteProductForm}">
                 <input type="number" name="id" placeholder="Введите id">
                 <select name="productSelect" id="prod">
                     <option value="fruit">Fruits</option>

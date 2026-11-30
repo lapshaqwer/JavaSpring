@@ -19,12 +19,12 @@ import com.example.pract.Repositories.VegetableRepository;
 
 @Controller 
 @RequestMapping ("/main")
-public class Output {
+public class AddProduct {
 
     private final FruitRepository fruitRepository;
     private final VegetableRepository vegetableRepository;
 
-    public Output(FruitRepository fruitRepository, VegetableRepository vegetableRepository) {
+    public AddProduct(FruitRepository fruitRepository, VegetableRepository vegetableRepository) {
         this.fruitRepository = fruitRepository;
         this.vegetableRepository = vegetableRepository;
     }
@@ -41,7 +41,7 @@ public class Output {
     }
 
     
-    @GetMapping 
+    @GetMapping
     public String ShowDesignForm() {
         return "main";
     }
@@ -54,18 +54,6 @@ public class Output {
             fruitRepository.save(fruit);
         } else if ("vegetable".equals(productSelect)) {
             vegetableRepository.save(vegetable);
-        }
-
-        return "redirect:/main";
-        }
-
-    @PostMapping ("/delete")
-     public String delBtn(@RequestParam Long id,
-                    @RequestParam String productSelect) {
-        if ("fruit".equals(productSelect)) {
-            fruitRepository.deleteById(id);
-        } else if ("vegetable".equals(productSelect)) {
-            vegetableRepository.deleteById(id);
         }
 
         return "redirect:/main";
