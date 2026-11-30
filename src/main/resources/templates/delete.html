@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1 class="headerText">Учет продуктов</h1>
+        <a href="">Удалить продукты</a>
+    </header>
+
+    <div class="mainGroup">
+        <h1>Фрукты</h1>
+        <div class="fruitsGroup">
+            <div th:each="fruit : ${fruits}" class="fruitGroup">
+                <p>id: <span th:text="${fruit.id}">id</span></p>
+                <p>name: <span th:text="${fruit.productName}">name</span></p>
+                <p>count: <span th:text="${fruit.count}">count</span></p>
+            </div>
+        </div>
+
+        <h1>Овощи</h1>
+        <div class="vegetablesGroup">
+            <div th:each="vegetable : ${vegetables}" class="vegetableGroup">
+                <p>id: <span th:text="${vegetable.id}">id</span></p>
+                <p>name: <span th:text="${vegetable.productName}">name</span></p>
+                <p>count: <span th:text="${vegetable.count}">count</span></p>
+            </div>
+        </div>
+
+        <div class="submitContainer">
+            <form class="submitForm" method="post" action="/main/delete">
+                <input type="number" name="id" placeholder="Введите id">
+                <select name="productSelect" id="prod">
+                    <option value="fruit">Fruits</option>
+                    <option value="vegetable">Vegetables</option>
+                </select>
+                <button class="deleteButton" type="submit"><p>Удалить</p></button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

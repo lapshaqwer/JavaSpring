@@ -1,0 +1,106 @@
+@font-face {
+    font-family: 'Bim';
+    src: url("/fonts/Bim.otf") format("opentype");
+}
+
+.headerText {
+    margin: 0;
+    padding-left: 10px;
+}
+
+a {
+    color: black;
+    padding-right: 10px;
+    font-family: "Bim";
+    text-decoration: none;
+}
+
+body {
+    margin: 0;
+    font-family: 'Bim', sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color:  blanchedalmond;
+    height: 10vh;
+}
+
+.mainGroup {
+    padding-left: 10px;
+}
+
+.fruitGroup {
+    background-color: blanchedalmond;
+    border-radius: 10px 10px 10px 10px;
+    text-align: center;
+
+}
+
+.vegetableGroup {
+    background-color: blanchedalmond;
+    border-radius: 10px 10px 10px 10px;
+    text-align: center;
+
+}
+
+.fruitsGroup {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 20px;
+}
+
+.vegetablesGroup {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 20px;
+}
+
+.submitContainer {
+    display: flex;
+    justify-content: center;
+    margin: 60px;
+}
+
+.submitForm {
+    display: grid;
+    justify-content: center;
+    width: 20%;
+    grid-template-columns: repeat(1, 1);
+    gap: 20px;
+}
+
+.submitButton {
+    font-family: "Bim";
+    border-color: aliceblue;
+    border-radius: 10px 10px 10px 10px;
+    border-style: none;
+}
+
+.deleteButton {
+    font-family: "Bim";
+    border-color: aliceblue;
+    border-radius: 10px 10px 10px 10px;
+    border-style: none;
+}
+
+input {
+    font-family: "bim";
+    width: auto;
+    height: 150%;
+    border: 1px solid rgb(151, 151, 151);
+    border-radius: 5px;
+}
+
+option {
+    font-family: "Bim";
+}
+
+select {
+    font-family: "Bim";
+}
+
