@@ -11,9 +11,16 @@
 <body>
     <header>
         <h1 class="headerText">Учет продуктов</h1>
-        <a th:href="@{/main}">Добавить продукты</a>
+        <div class="productLinks">
+            <a th:href="@{/main}">Добавить продукты</a>
+            <a th:href="@{/update}">Обновить продукты</a>
+        </div>
+        
     </header>
 
+    <div class="mainTextDiv">
+        <h1 class="mainText">Удаление продуктов</h1>
+    </div>
     <div class="mainGroup">
         <h1>Фрукты</h1>
         <div class="fruitsGroup">

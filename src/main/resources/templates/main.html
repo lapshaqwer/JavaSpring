@@ -10,8 +10,17 @@
 </head>
 <header>
     <h1 class="headerText">Учет продуктов</h1>
-    <a th:href="@{/delete}">Удалить продукты</a>
+    <div class="productLinks">
+        <a th:href="@{/delete}">Удалить продукты</a>
+        <a th:href="@{/update}">Обновить продукты</a>
+    </div>
+    
 </header>
+
+<div class="mainTextDiv">
+    <h1 class="mainText">Добавление продуктов</h1>
+</div>
+
 
 <div class="mainGroup">
 

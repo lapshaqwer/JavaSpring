@@ -8,6 +8,10 @@
     padding-left: 10px;
 }
 
+.mainText {
+    margin: 0;
+}
+
 a {
     color: black;
     padding-right: 10px;
@@ -26,6 +30,11 @@ header {
     justify-content: space-between;
     background-color:  blanchedalmond;
     height: 10vh;
+}
+
+.mainTextDiv {
+    display: flex;
+    justify-content: center;
 }
 
 .mainGroup {
