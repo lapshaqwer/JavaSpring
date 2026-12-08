@@ -12,6 +12,7 @@ import com.example.pract.Repositories.FruitRepository;
 import com.example.pract.Repositories.VegetableRepository;
 
 
+
 @Controller 
 @RequestMapping ("/delete")
 public class DeleteProduct {

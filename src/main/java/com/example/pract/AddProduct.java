@@ -15,6 +15,8 @@ import com.example.pract.Product.Vegetable;
 import com.example.pract.Repositories.FruitRepository;
 import com.example.pract.Repositories.VegetableRepository;
 
+import jakarta.validation.Valid;
+
 /*import com.example.pract.Exeption.ProductAlreadyExistsException;*/
 
 @Controller 
@@ -47,8 +49,8 @@ public class AddProduct {
     }
 
     @PostMapping ("/add")
-    public String addBtn(@ModelAttribute Fruit fruit,
-                    @ModelAttribute Vegetable vegetable,
+    public String addBtn(@Valid @ModelAttribute Fruit fruit,
+                    @Valid @ModelAttribute Vegetable vegetable,
                     @RequestParam String productSelect) {
         if ("fruit".equals(productSelect)) {
             fruitRepository.save(fruit);

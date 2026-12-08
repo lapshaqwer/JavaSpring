@@ -14,6 +14,7 @@ import com.example.pract.Repositories.FruitRepository;
 import com.example.pract.Repositories.VegetableRepository;
 
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.*;
 
 
 @Controller 
@@ -45,7 +46,7 @@ public class UpdateProduct {
 
     @PatchMapping ("/updateProductForm")
     @Transactional 
-    public String updateProduct(@RequestParam Long id, @RequestParam Integer count, @RequestParam String productSelect) {
+    public String updateProduct(@RequestParam @Min(1) Long id, @RequestParam @Min(1) @Max(200) Integer count, @RequestParam String productSelect) {
         if ("fruit".equals(productSelect)) {
             Fruit fruit = fruitRepository.findById(id).orElseThrow();
             if (count != null) {
