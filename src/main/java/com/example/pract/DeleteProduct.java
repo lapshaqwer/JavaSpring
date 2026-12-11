@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.pract.Repositories.FruitRepository;
 import com.example.pract.Repositories.VegetableRepository;
@@ -42,11 +44,24 @@ public class DeleteProduct {
 
     @PostMapping ("/deleteProductForm")
      public String delBtn(@RequestParam Long id,
-                    @RequestParam String productSelect) {
+                    @RequestParam String productSelect,
+                    RedirectAttributes ra) {
         if ("fruit".equals(productSelect)) {
-            fruitRepository.deleteById(id);
+            if (fruitRepository.existsById(id)) {
+                fruitRepository.deleteById(id);  
+                ra.addFlashAttribute("msg", "Фрукт успешно удален");
+            } else {
+                ra.addFlashAttribute("error", "Фрукт с id " + id + " не найден");
+            }
         } else if ("vegetable".equals(productSelect)) {
-            vegetableRepository.deleteById(id);
+            if (vegetableRepository.existsById(id)) {
+                vegetableRepository.deleteById(id);
+                ra.addFlashAttribute("msg", "Овощ успешно удален");
+            } else {
+                ra.addFlashAttribute("msg", "Овощ с id " + id + " не найден");
+            }
+        } else {
+            ra.addFlashAttribute("error", "Неизвестная ошибка");
         }
 
         return "redirect:/delete";

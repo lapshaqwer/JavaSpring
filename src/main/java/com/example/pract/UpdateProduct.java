@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.pract.Product.Fruit;
 import com.example.pract.Product.Vegetable;
@@ -46,21 +47,32 @@ public class UpdateProduct {
 
     @PatchMapping ("/updateProductForm")
     @Transactional 
-    public String updateProduct(@RequestParam @Min(1) Long id, @RequestParam @Min(1) @Max(200) Integer count, @RequestParam String productSelect) {
-        if ("fruit".equals(productSelect)) {
-            Fruit fruit = fruitRepository.findById(id).orElseThrow();
-            if (count != null) {
+    public String updateProduct(@RequestParam @Min(1) Long id, @RequestParam @Min(1) @Max(200) Integer count, @RequestParam String productSelect, RedirectAttributes ra) {
+        if ("fruit".equals(productSelect) && fruitRepository.existsById(id)) {
+            if (fruitRepository.existsById(id)) {
+                Fruit fruit = fruitRepository.findById(id).orElseThrow();
                 fruit.setCount(count);
-            }
-        }
+                ra.addFlashAttribute("msg", "Фрукт успешно добавлен");
+            } else {
+                ra.addFlashAttribute("error", "Фрукт с id " + id + " не найден");
+            }  
+        } 
 
-        if ("vegetable".equals(productSelect)) {
-            Vegetable vegetable = vegetableRepository.findById(id).orElseThrow();
-            if (count != null) {
+        else if ("vegetable".equals(productSelect)) {
+            if (vegetableRepository.existsById(id)) {
+                Vegetable vegetable = vegetableRepository.findById(id).orElseThrow();
                 vegetable.setCount(count);
+                ra.addFlashAttribute("msg", "Овощ успешно добавлен");
+            } else {
+                ra.addFlashAttribute("error", "Овощ с id " + id + " не найден");
             }
+        } 
+        
+        else {
+            ra.addFlashAttribute("error", "Неизвестная ошибка");
         }
-
+        
         return "redirect:/update";
     }
+    
 }

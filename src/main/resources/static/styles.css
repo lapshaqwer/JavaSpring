@@ -32,6 +32,11 @@ header {
     height: 10vh;
 }
 
+.msgDiv {
+    display: flex;
+    justify-content: center;
+}
+
 .mainTextDiv {
     display: flex;
     justify-content: center;

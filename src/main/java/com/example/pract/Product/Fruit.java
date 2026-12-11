@@ -29,6 +29,6 @@ public class Fruit {
     private String productName;
 
     @Column (nullable = false)
-    @Min(1) @Max(200)
+    @Min(0) @Max(200)
     private int count;
 }

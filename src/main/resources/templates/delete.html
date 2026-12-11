@@ -21,6 +21,12 @@
     <div class="mainTextDiv">
         <h1 class="mainText">Удаление продуктов</h1>
     </div>
+    
+    <div class="msgDiv">
+        <div th:if="${error}" th:text="${error}" class="alert alert-danger"></div>
+        <div th:if="${msg}" th:text="${msg}" class="alert alert-success"></div>
+    </div>
+
     <div class="mainGroup">
         <h1>Фрукты</h1>
         <div class="fruitsGroup">

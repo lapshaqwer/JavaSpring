@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 /*import org.springframework.web.bind.annotation.ResponseBody;*/
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.pract.Product.Fruit;
 import com.example.pract.Product.Vegetable;
@@ -51,11 +52,16 @@ public class AddProduct {
     @PostMapping ("/add")
     public String addBtn(@Valid @ModelAttribute Fruit fruit,
                     @Valid @ModelAttribute Vegetable vegetable,
-                    @RequestParam String productSelect) {
+                    @RequestParam String productSelect,
+                    RedirectAttributes ra) {
         if ("fruit".equals(productSelect)) {
+            ra.addFlashAttribute("msg", "Фрукт успешно добавлен");
             fruitRepository.save(fruit);
         } else if ("vegetable".equals(productSelect)) {
+            ra.addFlashAttribute("msg", "Овощ успешно добавлен");
             vegetableRepository.save(vegetable);
+        } else {
+            ra.addFlashAttribute("error", "Не удалось добавить продукт");
         }
 
         return "redirect:/main";
