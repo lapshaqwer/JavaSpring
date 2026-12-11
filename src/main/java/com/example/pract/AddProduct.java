@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 /*import org.springframework.web.bind.annotation.ResponseBody;*/
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.validation.BindingResult;
 
 import com.example.pract.Product.Fruit;
 import com.example.pract.Product.Vegetable;
@@ -50,16 +51,38 @@ public class AddProduct {
     }
 
     @PostMapping ("/add")
-    public String addBtn(@Valid @ModelAttribute Fruit fruit,
-                    @Valid @ModelAttribute Vegetable vegetable,
+    public String addBtn(@Valid @ModelAttribute Fruit fruit, BindingResult fruitResult,
+                    @Valid @ModelAttribute Vegetable vegetable, BindingResult vegetableResult,
                     @RequestParam String productSelect,
-                    RedirectAttributes ra) {
+                    RedirectAttributes ra) {  
+
+        fruitResult.getFieldErrors().forEach(e ->
+        System.out.println("FRUIT field=" + e.getField()
+        + " code=" + e.getCode()
+        + " rejected=" + e.getRejectedValue()
+        + " msg=" + e.getDefaultMessage()));
+
+        vegetableResult.getFieldErrors().forEach(e ->
+        System.out.println("VEG field=" + e.getField()
+        + " code=" + e.getCode()
+        + " rejected=" + e.getRejectedValue()
+        + " msg=" + e.getDefaultMessage()));
+
+        boolean hasErrors = "fruit".equals(productSelect) ? fruitResult.hasErrors() :
+                            "vegetable".equals(productSelect) ? vegetableResult.hasErrors() :
+                            true;
+
+        if (hasErrors) {
+            ra.addFlashAttribute("error", "Проверьте правильность заполнения полей");
+            return "redirect:/main";
+        }
+
         if ("fruit".equals(productSelect)) {
-            ra.addFlashAttribute("msg", "Фрукт успешно добавлен");
             fruitRepository.save(fruit);
+            ra.addFlashAttribute("msg", "Фрукт успешно добавлен");
         } else if ("vegetable".equals(productSelect)) {
-            ra.addFlashAttribute("msg", "Овощ успешно добавлен");
             vegetableRepository.save(vegetable);
+            ra.addFlashAttribute("msg", "Овощ успешно добавлен");
         } else {
             ra.addFlashAttribute("error", "Не удалось добавить продукт");
         }

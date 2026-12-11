@@ -21,6 +21,11 @@
     <h1 class="mainText">Добавление продуктов</h1>
 </div>
 
+<div class="msgDiv">
+    <div th:if="${error}" th:text="${error}" class="alert-danger"></div>
+    <div th:if="${msg}" th:text="${msg}" class="alert-success"></div>
+</div>
+
 
 <div class="mainGroup">
 
