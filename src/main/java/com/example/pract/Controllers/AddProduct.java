@@ -1,4 +1,4 @@
-package com.example.pract;
+package com.example.pract.Controllers;
 
 
 import org.springframework.stereotype.Controller;
@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.validation.BindingResult;
 
+import com.example.pract.Interfaces.ProductService;
 import com.example.pract.Product.Fruit;
 import com.example.pract.Product.Vegetable;
 import com.example.pract.Repositories.FruitRepository;
@@ -27,10 +28,12 @@ public class AddProduct {
 
     private final FruitRepository fruitRepository;
     private final VegetableRepository vegetableRepository;
+    private final ProductService productService;
 
-    public AddProduct(FruitRepository fruitRepository, VegetableRepository vegetableRepository) {
+    public AddProduct(FruitRepository fruitRepository, VegetableRepository vegetableRepository, ProductService productService) {
         this.fruitRepository = fruitRepository;
         this.vegetableRepository = vegetableRepository;
+        this.productService = productService;
     }
 
     //Добавление продуктов в модель
@@ -56,18 +59,6 @@ public class AddProduct {
                     @RequestParam String productSelect,
                     RedirectAttributes ra) {  
 
-        fruitResult.getFieldErrors().forEach(e ->
-        System.out.println("FRUIT field=" + e.getField()
-        + " code=" + e.getCode()
-        + " rejected=" + e.getRejectedValue()
-        + " msg=" + e.getDefaultMessage()));
-
-        vegetableResult.getFieldErrors().forEach(e ->
-        System.out.println("VEG field=" + e.getField()
-        + " code=" + e.getCode()
-        + " rejected=" + e.getRejectedValue()
-        + " msg=" + e.getDefaultMessage()));
-
         boolean hasErrors = "fruit".equals(productSelect) ? fruitResult.hasErrors() :
                             "vegetable".equals(productSelect) ? vegetableResult.hasErrors() :
                             true;
@@ -77,20 +68,17 @@ public class AddProduct {
             return "redirect:/main";
         }
 
-        if ("fruit".equals(productSelect)) {
-            fruitRepository.save(fruit);
-            ra.addFlashAttribute("msg", "Фрукт успешно добавлен");
-        } else if ("vegetable".equals(productSelect)) {
-            vegetableRepository.save(vegetable);
-            ra.addFlashAttribute("msg", "Овощ успешно добавлен");
-        } else {
-            ra.addFlashAttribute("error", "Не удалось добавить продукт");
+        try {
+            productService.AddProduct(productSelect, fruit, vegetable);
+            String msg = "fruit".equals(productSelect) ? "Фрукт успешно добавлен" : "Овощ успешно добавлен";
+            ra.addFlashAttribute("msg", msg);
+        } catch (IllegalArgumentException e) {
+            ra.addFlashAttribute("error", e);
         }
 
         return "redirect:/main";
-        }
     }
-
+}
     
 
   

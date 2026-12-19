@@ -1,7 +1,5 @@
 package com.example.pract.Product;
 
-import com.example.pract.Interfaces.ValidationGroups.Update;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,7 +19,6 @@ import lombok.NoArgsConstructor;
 public class Vegetable {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    @NotNull (groups = Update.class)
     private Long id;
 
     @Column (nullable = false)
