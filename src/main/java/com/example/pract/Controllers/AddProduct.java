@@ -1,5 +1,7 @@
 package com.example.pract.Controllers;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,6 +31,7 @@ public class AddProduct {
     private final FruitRepository fruitRepository;
     private final VegetableRepository vegetableRepository;
     private final ProductService productService;
+    private static final Logger log = LoggerFactory.getLogger(AddProduct.class);
 
     public AddProduct(FruitRepository fruitRepository, VegetableRepository vegetableRepository, ProductService productService) {
         this.fruitRepository = fruitRepository;
@@ -64,6 +67,7 @@ public class AddProduct {
                             true;
 
         if (hasErrors) {
+            log.error("Ошибка данных, неверный ввод product:{}", productSelect);
             ra.addFlashAttribute("error", "Проверьте правильность заполнения полей");
             return "redirect:/main";
         }

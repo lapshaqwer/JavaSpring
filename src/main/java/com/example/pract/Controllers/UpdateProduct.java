@@ -1,5 +1,8 @@
 package com.example.pract.Controllers;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +26,7 @@ public class UpdateProduct {
     private final FruitRepository fruitRepository;
     private final VegetableRepository vegetableRepository;
     private final ProductService productService;
+    private static final Logger log = LoggerFactory.getLogger(UpdateProduct.class);
 
     public UpdateProduct(FruitRepository fruitRepository, VegetableRepository vegetableRepository, ProductService productService) {
         this.fruitRepository = fruitRepository;
@@ -52,6 +56,7 @@ public class UpdateProduct {
             String msg = "fruit".equals(productSelect) ? "Фрукт успешно изменен" : "Овощ успешно изменен";
             ra.addFlashAttribute("msg", msg);
         } catch (IllegalArgumentException e) {
+            log.error("Ошибка данных");
             ra.addFlashAttribute("error", e);
         }
         
